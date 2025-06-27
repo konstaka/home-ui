@@ -30,4 +30,5 @@ scp requirements.txt $DEPLOY_USER@$DEPLOY_HOST:~/home-ui/
 scp setup_service.sh $DEPLOY_USER@$DEPLOY_HOST:~/home-ui/
 scp home-ui.service $DEPLOY_USER@$DEPLOY_HOST:~/home-ui/
 scp .env $DEPLOY_USER@$DEPLOY_HOST:~/home-ui/
+scp -r env $DEPLOY_USER@$DEPLOY_HOST:~/home-ui/
 ssh -t $DEPLOY_USER@$DEPLOY_HOST "pip install -r /home/$DEPLOY_USER/home-ui/requirements.txt && sudo systemctl restart home-ui.service"
